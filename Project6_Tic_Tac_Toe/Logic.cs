@@ -1,55 +1,138 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Numerics;
 using System.Reflection;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 
 namespace Project6_Tic_Tac_Toe
 {
     public static class Logic
     {
-        public static void GeneratorGrid(int gridSize) //is there a way to ask/change data type for generating different grids
+        //public static void GeneratorGrid(int gridSize) //is there a way to ask/change data type for generating different grids
+        //{
+        //    char[,] Grid = new char [gridSize, gridSize];
+        //    return Grid;
+        //}
+
+        public static void DisplayGrid(char[,] grid, int gridSize)
         {
-            char[,] Grid = new char [gridSize, gridSize];
+            //for (int i = 0; i < gridSize; i++)
+            //{
+            //    for (int j = 0; j < gridSize; j++)
+            //    {
+            //        Console.Write(grid[i, j] + " ");
+            //        if ( j == gridSize - 1)
+            //        {
+            //            Console.Write("|");
+            //        }
+            //    }
+            //    //if (i == gridSize - 1)
+            //    //{
+            //    //    Console.WriteLine("----------");
+            //    //}
+            //}
+
+         
+
+            int origRow;
+            int origCol;
+
+            Console.Clear();
+            Console.SetCursorPosition(0, 0);
+
+            //protected static void WriteAt(string s, int x, int y)
+            //{
+            //    try
+            //    {
+            //        Console.SetCursorPosition(origCol + x, origRow + y);
+            //        Console.Write(s);
+            //    }
+            //    catch (ArgumentOutOfRangeException e)
+            //    {
+            //        Console.Clear();
+            //        Console.WriteLine(e.Message);
+            //    }
+            //}
+
+            // Clear the screen, then save the top and left coordinates.
+            //Console.Clear();
+            //    origRow = Console.CursorTop;
+            //    origCol = Console.CursorLeft;
+
+            //    // Draw the left side of a 5x5 rectangle, from top to bottom.
+            //    WriteAt("+", 0, 0);
+            //    WriteAt("|", 0, 1);
+            //    WriteAt("|", 0, 2);
+            //    WriteAt("|", 0, 3);
+            //    WriteAt("+", 0, 4);
+
+            //    // Draw the bottom side, from left to right.
+            //    WriteAt("-", 1, 4); // shortcut: WriteAt("---", 1, 4)
+            //    WriteAt("-", 2, 4); // ...
+            //    WriteAt("-", 3, 4); // ...
+            //    WriteAt("+", 4, 4);
+
+            //    // Draw the right side, from bottom to top.
+            //    WriteAt("|", 4, 3);
+            //    WriteAt("|", 4, 2);
+            //    WriteAt("|", 4, 1);
+            //    WriteAt("+", 4, 0);
+
+            //    // Draw the top side, from right to left.
+            //    WriteAt("-", 3, 0); // shortcut: WriteAt("---", 1, 0)
+            //    WriteAt("-", 2, 0); // ...
+            //    WriteAt("-", 1, 0); // ...
+            //                        //
+            //    WriteAt("All done!", 0, 6);
+            //    Console.WriteLine();
+            //}
+                
         }
 
-        public static void DisplayGrid(int gridSize, char[,] grid)
+        //public static int GetUserInput()
+        //{
+        //    Console.Write("Please enter the row and column where you want to place the 'x': ");
+        //    int row = 0;
+        //    int column = 0;
+        //    while (!int.TryParse(Console.ReadLine(), out row))
+        //    {
+        //        Console.Write("That wasn't a valid number. Try again: ");
+        //    }
+        //    while (!int.TryParse(Console.ReadLine(), out column))
+        //    {
+        //        Console.Write("That wasn't a valid number. Try again: ");
+        //    }
+
+        //    return (row, column);
+        //}
+
+        public static void GetPlacementInput() // Rewrite this  
         {
-            for (int i = 0; i < gridSize; i++)
+            ConsoleKeyInfo keyInfo;
+
+            while ((keyInfo = Console.ReadKey(true)).Key != ConsoleKey.Enter)
             {
-                for (int j = 0; j < gridSize; j++)
+                switch (keyInfo.Key)
                 {
-                    Console.Write(grid[i, j] + " ");
-                    if ( j == gridSize - 1)
-                    {
-                        Console.Write("|");
-                    }
+                    case ConsoleKey.UpArrow:
+                        Console.WriteLine("Up arrow pressed");
+                        break;
+                    case ConsoleKey.DownArrow:
+                        Console.WriteLine("Down arrow pressed");
+                        break;
+                    case ConsoleKey.LeftArrow:
+                        Console.WriteLine("Left arrow pressed");
+                        break;
+                    case ConsoleKey.RightArrow:
+                        Console.WriteLine("Right arrow pressed");
+                        break;
+                    case ConsoleKey.Escape:
+                        return;
                 }
-                Console.WriteLine("----------");
-            }
-        }
 
-        public static void GetPlacementInput()
-        {
-            ConsoleKeyInfo keyInfo = Console.ReadKey(true);
-
-            switch (keyInfo.Key)
-            {
-                case ConsoleKey.UpArrow:
-                    Console.WriteLine("Up arrow pressed");
-                    break;
-                case ConsoleKey.DownArrow:
-                    Console.WriteLine("Down arrow pressed");
-                    break;
-                case ConsoleKey.LeftArrow:
-                    Console.WriteLine("Left arrow pressed");
-                    break;
-                case ConsoleKey.RightArrow:
-                    Console.WriteLine("Right arrow pressed");
-                    break;
-                case ConsoleKey.Escape:
-                    return;
-            }
+            }    
 
         }
 
@@ -188,6 +271,20 @@ namespace Project6_Tic_Tac_Toe
         public static void PlayTicTacToe()
         {
             throw new NotImplementedException();
+        }
+
+        public static void AskUserToPlayAgain()
+        {
+            Console.WriteLine("Would you like to play again? y or n");
+            string? userInput = Console.ReadLine();
+            if(userInput != null)
+            {
+                //if (userInput == 'y')
+                //{
+                //    Console.Clear();
+                //}
+                //else return;
+            }
         }
 
     }

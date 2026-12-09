@@ -7,59 +7,65 @@ namespace Project6_Tic_Tac_Toe
 {
     internal class UI
     {
-        static void Main(string[] args)
+        public static void DisplayGrid(char[,] grid, int gridSize)
         {
-            const int GRIDSIZE = 3;
-
-            Console.WriteLine("Welcome to Tic Tac Toe!");
-
-            char[,] Grid = new char[GRIDSIZE, GRIDSIZE];
-
-
-            for(int i = 0; i < GRIDSIZE; i++)
+            for (int i = 0; i < gridSize; i++)
             {
-                for(int j = 0; j<GRIDSIZE; j++)
+                for (int j = 0; j < gridSize; j++)
                 {
-                    Grid[i,j] = ' ';
-                }
-
-            }
-
-            Logic.DisplayGrid(Grid, GRIDSIZE);
-
-            while (true) 
-            {
-
-                int row = 0;
-                int column = 0;
-
-                Console.Write("Please enter the row where you want to place the 'x': ");
-                row = Logic.GetUserIntInput(row);
-
-                Console.Write("Please enter the column where you want to place the 'x': ");
-                column = Logic.GetUserIntInput(column);
-
-                // Check if this placement creates a line
-                Grid[row - 1, column - 1] = 'X';
-
-                Logic.DisplayGrid(Grid, GRIDSIZE);
-
-                bool IsALine = Logic.IsLine(GRIDSIZE, Grid);
-
-                if (IsALine)
-                {
-                    Console.WriteLine("You Won!!!");
-                    Logic.ClearGrid(GRIDSIZE, Grid);
-
-                    char userInput = Logic.AskUserToPlayAgain();
-
-                    if (userInput == 'y')
+                    Console.Write(" " + grid[i, j] + " ");
+                    if (j < gridSize - 1)
                     {
-                        Console.Clear();
+                        Console.Write("|");
                     }
-                    else break;
+                }
+                Console.WriteLine();
+                if (i < gridSize - 1)
+                {
+                    Console.WriteLine("------------");
                 }
             }
         }
+
+        public static int GetUserIntInput(int userInput)
+        {
+
+            while (!int.TryParse(Console.ReadLine(), out userInput))
+            {
+                Console.Write("That wasn't a valid number. Try again: ");
+            }
+
+            return userInput;
+        }
+
+        /// <summary>
+        /// Ask user to play again
+        /// </summary>
+        /// <returns>'y' or 'n' chars</returns>
+        public static char AskUserToPlayAgain()
+        {
+            Console.WriteLine("Would you like to play again? y or n");
+            char userInput = Convert.ToChar(Console.Read());
+
+            return userInput;
+
+        }
+
+        /// <summary>
+        /// Replace current grid values with blanks
+        /// </summary>
+        /// <param name="gridSize">Size of Grid assuming it is a square</param>
+        /// <param name="grid">Char grid</param>
+        public static void ClearGrid(int gridSize, char[,] grid)
+        {
+            for (int i = 0; i < gridSize; i++)
+            {
+                for (int j = 0; j < gridSize; j++)
+                {
+                    grid[i, j] = ' ';
+                }
+            }
+        }
+
     }
 }

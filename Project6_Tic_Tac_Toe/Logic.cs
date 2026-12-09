@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Diagnostics.Metrics;
 using System.Numerics;
 using System.Reflection;
 using System.Security.Cryptography.X509Certificates;
@@ -10,37 +11,6 @@ namespace Project6_Tic_Tac_Toe
 {
     public static class Logic
     {
-        public static void DisplayGrid(char[,] grid, int gridSize)
-        {
-            for (int i = 0; i < gridSize; i++)
-            {
-                for (int j = 0; j < gridSize; j++)
-                {
-                    Console.Write(" " + grid[i, j] + " ");
-                    if (j < gridSize - 1)
-                    {
-                        Console.Write("|");
-                    }
-                }
-                Console.WriteLine();
-                if (i < gridSize - 1)
-                {
-                    Console.WriteLine("------------");
-                }
-            }
-        }
-
-        public static int GetUserIntInput(int userInput)
-        {
-            
-            while (!int.TryParse(Console.ReadLine(), out userInput))
-            {
-                Console.Write("That wasn't a valid number. Try again: ");
-            }
-
-            return userInput;
-        }
-
         public static bool isX(char letter)
         {
             if (char.ToUpper(letter) == 'X')
@@ -74,7 +44,7 @@ namespace Project6_Tic_Tac_Toe
             }
             if (counter == 2 * (gridSize - 1))
             {
-                Console.WriteLine("You won on the middle lines!");
+                //Console.WriteLine("You won on the middle lines!");
                 return true;
             }
            
@@ -98,7 +68,7 @@ namespace Project6_Tic_Tac_Toe
 
             if (horizontal_win_count > 0)
             {
-                Console.WriteLine("You won on horizontal line !");
+                //Console.WriteLine("You won on horizontal line !");
                 return true;
             }
            
@@ -122,7 +92,7 @@ namespace Project6_Tic_Tac_Toe
             }
             if (vertical_win_count > 0)
             {
-                Console.WriteLine("You won on vertical line!");
+                //Console.WriteLine("You won on vertical line!");
                 return true;
             }
            
@@ -136,7 +106,7 @@ namespace Project6_Tic_Tac_Toe
             }
             if (counter == (gridSize - 1))
             {
-                Console.WriteLine("You won on diagonal 1!");
+                //Console.WriteLine("You won on diagonal 1!");
                 return true;
             }
 
@@ -155,7 +125,7 @@ namespace Project6_Tic_Tac_Toe
 
             if (counter == (gridSize + 1))
             {
-                Console.WriteLine("You won on diagonal 2!");
+                //Console.WriteLine("You won on diagonal 2!");
                 return true;
             }
             else
@@ -165,38 +135,52 @@ namespace Project6_Tic_Tac_Toe
 
         }
 
-        public static void PlayTicTacToe()
+        public static void PlayTicTacToe(int gridSize, char[,] grid)
         {
-            throw new NotImplementedException();
-        }
+            // what are the spaces available
+            // if placed 'X', is it going to be a line?
+            // place '0' to stop the line
+            // or place '0' to create the line
 
-        /// <summary>
-        /// Ask user to play again
-        /// </summary>
-        /// <returns>'y' or 'n' chars</returns>
-        public static char AskUserToPlayAgain()
-        {
-            Console.WriteLine("Would you like to play again? y or n");
-            char userInput = Convert.ToChar(Console.Read());
-
-            return userInput;
-
-        }
-
-        /// <summary>
-        /// Replace current grid values with blanks
-        /// </summary>
-        /// <param name="gridSize">Size of Grid assuming it is a square</param>
-        /// <param name="grid">Char grid</param>
-        public static void ClearGrid(int gridSize, char[,] grid)
-        {
-            for(int i = 0; i < gridSize; i++)
+            for (int i = 0; i < gridSize; i++)
             {
-                for(int j = 0; j < gridSize; j++)
+                for (int j = 0;  j < gridSize; j++)
                 {
-                    grid[i, j] = ' ';
+                    if (grid[i,j] == 'X')
+                    {
+                        // check below
+                        if (i <  gridSize - 1 && j < gridSize - 1)
+                        {
+                            if (grid[i + 1, j] == ' ')
+                            {
+                                grid[i + 1, j] = '0';
+                                break;
+                            }
+                            else if (grid[i, j + 1] == ' ')
+                            {
+                                grid[i, j + 1] = '0';
+                                break;
+                            }
+                            else if (grid[i + 1, j + 1] == ' ')
+                            {
+                                grid[i + 1, j + 1] = '0';
+                                break;
+                            }
+                        }
+                        //else
+                        //{
+                        //    Random random = new Random();
+                        //    int m = 0;
+                        //    m = random.Next[0, gridSize];
+                            
+                        //}
+                    }
+                    break;
                 }
+                break;
             }
+
+
         }
 
     }

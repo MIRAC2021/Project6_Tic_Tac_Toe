@@ -27,15 +27,32 @@ namespace Project6_Tic_Tac_Toe
             }
         }
 
-        public static int GetUserIntInput(int userInput)
+        public static int GetUserIntInput(int userInput, int minAcceptableValue, int maxAcceptableValue)
         {
-
-            while (!int.TryParse(Console.ReadLine(), out userInput))
+            while (true)
             {
-                Console.Write("That wasn't a valid number. Try again: ");
+                while (!int.TryParse(Console.ReadLine(), out userInput))
+                {
+                    Console.Write("That wasn't a valid number. Try again: ");
+                }
+
+                if (IsBound(userInput, minAcceptableValue, maxAcceptableValue))
+                {
+                    break;
+                }
+                else Console.Write("That wasn't a valid number. Try Again: ");
             }
 
             return userInput;
+        }
+
+        public static bool IsBound(int userInput, int minValue, int maxValue)
+        {
+            if (userInput >= minValue && userInput <= maxValue)
+            {
+                return true;
+            }
+            else return false;
         }
 
         /// <summary>

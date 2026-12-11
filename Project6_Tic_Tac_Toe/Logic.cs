@@ -183,6 +183,18 @@ namespace Project6_Tic_Tac_Toe
 
         }
 
+        public static void FindEmptySpaceAroundInput(int gridSize, char[,] grid, int inputRow, int inputColumn)
+        {
+
+
+            //return true;
+        }
+        // if not line
+        // find empty space around input
+        // check where the input is located -> up/down or middle
+        // check if there is space in +1 or -1 row/column based on the up/down/middle
+        // place '0' in the first space found -> this can be more advanced
+
     }
 
 

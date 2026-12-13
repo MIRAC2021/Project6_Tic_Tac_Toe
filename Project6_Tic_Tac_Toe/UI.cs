@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.Common;
 using System.Text;
 
 
@@ -84,5 +85,12 @@ namespace Project6_Tic_Tac_Toe
             }
         }
 
+        public static void PlayTicTacToe(int gridSize, char[,] grid)
+        {
+            Console.WriteLine("System Response: ");
+
+            Logic.PlaceZero(gridSize, grid);
+
+        }
     }
 }

@@ -17,21 +17,18 @@ namespace Project6_Tic_Tac_Toe
             {
                 char[,] Grid = new char[GRIDSIZE, GRIDSIZE];
 
-
                 for (int i = 0; i < GRIDSIZE; i++)
                 {
                     for (int j = 0; j < GRIDSIZE; j++)
                     {
                         Grid[i, j] = ' ';
                     }
-
                 }
 
                 UI.DisplayGrid(Grid, GRIDSIZE);
 
                 while (true)
                 {
-
                     int row = 0;
                     int column = 0;
 
@@ -41,8 +38,20 @@ namespace Project6_Tic_Tac_Toe
                     Console.Write("Please enter a number between 1 to 3 for the column where you want to place the 'X': ");
                     column = UI.GetUserIntInput(column, MINUSERINPUT, GRIDSIZE);
 
-                    // Check if this placement creates a line
-                    Grid[row - 1, column - 1] = 'X';
+                    // might need a method for this - create while loop that would keep asking for input till the user places it in an empty box
+                    if (Logic.IsEmpty(Grid, row - MINUSERINPUT, column - MINUSERINPUT))
+                    {
+                        Grid[row - MINUSERINPUT, column - MINUSERINPUT] = 'X';
+                    }
+                    else
+                    {
+                        Console.Write("Please enter row number where the place is empty: ");
+                        row = UI.GetUserIntInput(row, MINUSERINPUT, GRIDSIZE);
+
+                        Console.Write("Please enter column number where the place is empty: ");
+                        column = UI.GetUserIntInput(column, MINUSERINPUT, GRIDSIZE);
+                    }
+                    
 
                     UI.DisplayGrid(Grid, GRIDSIZE);
 
@@ -53,27 +62,23 @@ namespace Project6_Tic_Tac_Toe
                         Console.WriteLine("You Won!!!");
                         UI.ClearGrid(GRIDSIZE, Grid);
 
-                        char userInput = UI.AskUserToPlayAgain();
-
-                        if (userInput == 'y')
-                        {
-                            Console.Clear();
-                        }
-                        else break;
+                        break;
                     }
                     else
                     {
-                        Logic.PlayTicTacToe(GRIDSIZE, Grid);
+                        UI.PlayTicTacToe(GRIDSIZE, Grid);
                         UI.DisplayGrid(Grid, GRIDSIZE);
-
                     }
-
-                    // break;
-
                 }
 
-            
 
+                char userInput = UI.AskUserToPlayAgain();
+
+                if (userInput == 'y')
+                {
+                    Console.Clear();
+                }
+                else break;
             }
         }
 

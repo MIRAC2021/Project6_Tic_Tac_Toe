@@ -11,7 +11,7 @@ namespace Project6_Tic_Tac_Toe
 {
     public static class Logic
     {
-        public static bool isX(char letter)
+        public static bool IsX(char letter)
         {
             if (char.ToUpper(letter) == 'X')
             {
@@ -23,6 +23,14 @@ namespace Project6_Tic_Tac_Toe
             }
         }
 
+        public static bool IsEmpty(char[,] grid, int row, int col)
+        {
+            if (grid[row,col] != ' ')
+            {
+                return false;
+            }
+            else return true;
+        }
 
         public static bool IsLine(int gridSize, char[,] grid)
         {
@@ -32,7 +40,7 @@ namespace Project6_Tic_Tac_Toe
             int middle = gridSize / 2;
             for (int i = 0; i < gridSize - 1; i++)
             {
-                if (isX(grid[middle, i]) && grid[middle, i] == grid[middle, i + 1])
+                if (IsX(grid[middle, i]) && grid[middle, i] == grid[middle, i + 1])
                 {
                     counter++;
                 }
@@ -55,7 +63,7 @@ namespace Project6_Tic_Tac_Toe
                 counter = 0;
                 for (int j = 0; j < gridSize - 1; j++)
                 {
-                    if (isX(grid[i,j]) && grid[i, j] == grid[i, j + 1])
+                    if (IsX(grid[i,j]) && grid[i, j] == grid[i, j + 1])
                     {
                         counter++;
                     }
@@ -79,7 +87,7 @@ namespace Project6_Tic_Tac_Toe
                 counter = 0;
                 for (int i = 0; i < gridSize - 1; i++)
                 {
-                    if (isX(grid[i, j]) && grid[i, j] == grid[i + 1, j])
+                    if (IsX(grid[i, j]) && grid[i, j] == grid[i + 1, j])
                     {
                         counter++;
                     }
@@ -99,7 +107,7 @@ namespace Project6_Tic_Tac_Toe
             // Diagonal 1
             for (int i = 0; i < (gridSize - 1); i++)
             {
-                if (isX(grid[i, i]) && grid[i, i] == grid[i + 1, i + 1])
+                if (IsX(grid[i, i]) && grid[i, i] == grid[i + 1, i + 1])
                 {
                     counter++;
                 }
@@ -116,7 +124,7 @@ namespace Project6_Tic_Tac_Toe
             {
                 for (int j = (gridSize - 1); j > 0; j--)
                 {
-                    if (isX(grid[i, j]) && grid[i, j] == grid[i + 1, j - 1])
+                    if (IsX(grid[i, j]) && grid[i, j] == grid[i + 1, j - 1])
                     {
                         counter++;
                     }
@@ -135,67 +143,88 @@ namespace Project6_Tic_Tac_Toe
 
         }
 
-        public static void PlayTicTacToe(int gridSize, char[,] grid)
+        public static char[,] PlaceZero(int gridSize, char[,] grid)
         {
-            // what are the spaces available
-            // if placed 'X', is it going to be a line?
-            // place '0' to stop the line
-            // or place '0' to create the line
+            int[][] availableSpaces = FindAllEmptySpaces(gridSize, grid);
+
+            if (availableSpaces.Length > 0)
+            {
+                Random random = new Random();
+
+                int[] randomPlacement = availableSpaces[random.Next(availableSpaces.Length)];
+
+                int row = randomPlacement[0];
+                int col = randomPlacement[1];
+
+                grid[row, col] = '0';
+            }
+            
+            return grid;
+        }
+
+        public static int[][] FindAllEmptySpaces(int gridSize, char[,] grid)
+        {
+            int emptySpaceIndex = 0;
+
+            int[][] emptySpaceArrayIndex = new int[gridSize * gridSize][];
 
             for (int i = 0; i < gridSize; i++)
             {
-                for (int j = 0;  j < gridSize; j++)
+                for (int j = 0; j < gridSize; j++)
                 {
-                    if (grid[i,j] == 'X')
+                    if (grid[i, j] == ' ')
                     {
-                        // check below
-                        if (i <  gridSize - 1 && j < gridSize - 1)
-                        {
-                            if (grid[i + 1, j] == ' ')
-                            {
-                                grid[i + 1, j] = '0';
-                                break;
-                            }
-                            else if (grid[i, j + 1] == ' ')
-                            {
-                                grid[i, j + 1] = '0';
-                                break;
-                            }
-                            else if (grid[i + 1, j + 1] == ' ')
-                            {
-                                grid[i + 1, j + 1] = '0';
-                                break;
-                            }
-                        }
-                        //else
-                        //{
-                        //    Random random = new Random();
-                        //    int m = 0;
-                        //    m = random.Next[0, gridSize];
-                            
-                        //}
+                        emptySpaceArrayIndex[emptySpaceIndex] = [i,j];
+                        emptySpaceIndex++;
                     }
-                    break;
                 }
-                break;
             }
 
+            // can I resize the jaged array?
 
+            return emptySpaceArrayIndex;
         }
 
-        public static void FindEmptySpaceAroundInput(int gridSize, char[,] grid, int inputRow, int inputColumn)
-        {
+        //public static void FindEmptySpaceAroundInput(int gridSize, char[,] grid, int inputRow, int inputColumn)
+        //{
+        //    int emptySpaceIndex = 0;
+        //    int rowValue = 0;
+        //    int columnValue = 0;
+        //    int[,] rowColumnValues = null;
+
+        //    int[][] emptySpaceArrayIndex = [[emptySpaceIndex], [rowValue, columnValue]];
+        //    int[][] empty = new int[emptySpaceIndex][];
+        //    //int[,,] EmptySpaceIndex = new int[3,4,5];
+        //    int midLine = gridSize / 2;
+
+        //    if (inputRow > midLine)
+        //    {
+        //        // do this
+        //    }
+
+        //    if (grid[inputRow + 1, inputColumn + 1] == ' ')
+        //    {
+        //        //do this;
+        //    }
+        //    else if (grid[inputRow, inputColumn + 1] == ' ')
+        //    {
+        //        // do this
+        //    }
+        //    else if (grid[inputRow + 1, inputColumn] == ' ')
+        //    {
+        //        // do this
+        //    }
+
+        //    if (grid != null && (inputRow + 1) <= gridSize && (inputColumn + 1) <= gridSize)
+        //    {
+        //        if (grid[inputRow + 1, inputColumn + 1] == ' ')
+        //        {
+        //            //do this
+        //        }
+        //    }
 
 
-            //return true;
-        }
-        // if not line
-        // find empty space around input
-        // check where the input is located -> up/down or middle
-        // check if there is space in +1 or -1 row/column based on the up/down/middle
-        // place '0' in the first space found -> this can be more advanced
-
+        //    //return true;
+        //}
     }
-
-
 }

@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Diagnostics.Metrics;
 using System.Numerics;
 using System.Reflection;
+using System.Reflection.Metadata.Ecma335;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
 
@@ -11,9 +12,9 @@ namespace Project6_Tic_Tac_Toe
 {
     public static class Logic
     {
-        public static bool IsX(char letter)
+        public static bool IsLetter(char letter, char inputLetter)
         {
-            if (char.ToUpper(letter) == 'X')
+            if (char.ToUpper(letter) == char.ToUpper(inputLetter))
             {
                 return true;
             }
@@ -34,113 +35,10 @@ namespace Project6_Tic_Tac_Toe
 
         public static bool IsLine(int gridSize, char[,] grid)
         {
-            int counter = 0;
-            
-            // Middle
-            int middle = gridSize / 2;
-            for (int i = 0; i < gridSize - 1; i++)
-            {
-                if (IsX(grid[middle, i]) && grid[middle, i] == grid[middle, i + 1])
-                {
-                    counter++;
-                }
-                if (grid[i, middle] == grid[i + 1, middle])
-                {
-                    counter++;
-                }
-
-            }
-            if (counter == 2 * (gridSize - 1))
-            {
-                //Console.WriteLine("You won on the middle lines!");
+            if (checkHorizontal(gridSize, grid) == true || checkVertical(gridSize, grid) == true|| checkDiagonals(gridSize, grid) == true)
                 return true;
-            }
-           
-            // Horizontal
-            int horizontal_win_count = 0;
-            for (int i = 0; i < gridSize - 1; i++)
-            {
-                counter = 0;
-                for (int j = 0; j < gridSize - 1; j++)
-                {
-                    if (IsX(grid[i,j]) && grid[i, j] == grid[i, j + 1])
-                    {
-                        counter++;
-                    }
-                }
-                if (counter == (gridSize - 1))
-                {
-                    horizontal_win_count++;
-                }
-            }
 
-            if (horizontal_win_count > 0)
-            {
-                //Console.WriteLine("You won on horizontal line !");
-                return true;
-            }
-           
-            // Vertical
-            int vertical_win_count = 0;
-            for (int j = 0; j < gridSize - 1; j++)
-            {
-                counter = 0;
-                for (int i = 0; i < gridSize - 1; i++)
-                {
-                    if (IsX(grid[i, j]) && grid[i, j] == grid[i + 1, j])
-                    {
-                        counter++;
-                    }
-                }
-                if (counter == (gridSize - 1))
-                {
-                    vertical_win_count++;
-                }
-
-            }
-            if (vertical_win_count > 0)
-            {
-                //Console.WriteLine("You won on vertical line!");
-                return true;
-            }
-           
-            // Diagonal 1
-            for (int i = 0; i < (gridSize - 1); i++)
-            {
-                if (IsX(grid[i, i]) && grid[i, i] == grid[i + 1, i + 1])
-                {
-                    counter++;
-                }
-            }
-            if (counter == (gridSize - 1))
-            {
-                //Console.WriteLine("You won on diagonal 1!");
-                return true;
-            }
-
-            //Diagonal 2
-            counter = 0;
-            for (int i = 0; i < (gridSize - 1); i++)
-            {
-                for (int j = (gridSize - 1); j > 0; j--)
-                {
-                    if (IsX(grid[i, j]) && grid[i, j] == grid[i + 1, j - 1])
-                    {
-                        counter++;
-                    }
-                }
-            }
-
-            if (counter == (gridSize + 1))
-            {
-                //Console.WriteLine("You won on diagonal 2!");
-                return true;
-            }
-            else
-            {
-                return false;
-            }
-
+            return false;
         }
 
         public static char[,] PlaceZero(int gridSize, char[,] grid)
@@ -162,6 +60,92 @@ namespace Project6_Tic_Tac_Toe
             return grid;
         }
 
+        public static bool checkHorizontal(int gridSize, char[,] grid)
+        {
+            for (int i = 0; i < gridSize; i++)
+            {
+                char firstLetter = grid[i, 0];
+                if (firstLetter != 'X' && firstLetter != '0')
+                    continue;
+
+                bool rowWinCounter = true;
+                for (int j = 0; j < gridSize; j++)
+                {
+                    if (grid[i,j] != firstLetter)
+                    {
+                        rowWinCounter = false;
+                        break;
+                    }
+                }
+                if (rowWinCounter)
+                    return true;
+            }
+            return false;
+        }
+
+        public static bool checkVertical(int gridSize, char[,] grid)
+        {
+            for (int j = 0; j < gridSize; j++)
+            {
+                char firstLetter = grid[0, j];
+                if (firstLetter != 'X' && firstLetter != '0')
+                    continue;
+
+                bool columnWin = true;
+                for (int i = 0; i < gridSize; i++)
+                {
+                    if (grid[i, j] != firstLetter)
+                    {
+                        columnWin = false;
+                        break;
+                    }
+                }
+                if (columnWin)
+                    return true;
+            }
+            return false;
+        }
+
+        public static bool checkDiagonals(int gridSize, char[,] grid)
+        {
+            char diagFirst = grid[0,0];
+            if (diagFirst == 'X' || diagFirst == '0')
+            {
+                bool DiagonalWin = true;
+                for (int i = 0; i < gridSize; i++)
+                {
+                    if (grid[i, i] != diagFirst)
+                    {
+                        DiagonalWin = false;
+                        break;
+                    }
+                }
+                if (DiagonalWin)
+                {
+                    return true;
+                }
+            }
+
+            char diagSecond = grid[0, gridSize-1];
+            if (diagSecond == 'X' || diagSecond == '0')
+            {
+                bool DiagonalWin = true;
+                for (int i = gridSize-1; i >= 0; i--)
+                {
+                    if (grid[gridSize - i -1, i] != diagSecond)
+                    {
+                        DiagonalWin = false;
+                        break;
+                    }
+                }
+                if (DiagonalWin)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
         public static int[][] FindAllEmptySpaces(int gridSize, char[,] grid)
         {
             int emptySpaceIndex = 0;
@@ -180,51 +164,34 @@ namespace Project6_Tic_Tac_Toe
                 }
             }
 
-            // can I resize the jaged array?
+            Array.Resize(ref emptySpaceArrayIndex, emptySpaceIndex);
 
             return emptySpaceArrayIndex;
         }
 
-        //public static void FindEmptySpaceAroundInput(int gridSize, char[,] grid, int inputRow, int inputColumn)
-        //{
-        //    int emptySpaceIndex = 0;
-        //    int rowValue = 0;
-        //    int columnValue = 0;
-        //    int[,] rowColumnValues = null;
+        public static bool IsBound(int userInput, int minValue, int maxValue)
+        {
+            if (userInput >= minValue && userInput <= maxValue)
+            {
+                return true;
+            }
+            else return false;
+        }
 
-        //    int[][] emptySpaceArrayIndex = [[emptySpaceIndex], [rowValue, columnValue]];
-        //    int[][] empty = new int[emptySpaceIndex][];
-        //    //int[,,] EmptySpaceIndex = new int[3,4,5];
-        //    int midLine = gridSize / 2;
-
-        //    if (inputRow > midLine)
-        //    {
-        //        // do this
-        //    }
-
-        //    if (grid[inputRow + 1, inputColumn + 1] == ' ')
-        //    {
-        //        //do this;
-        //    }
-        //    else if (grid[inputRow, inputColumn + 1] == ' ')
-        //    {
-        //        // do this
-        //    }
-        //    else if (grid[inputRow + 1, inputColumn] == ' ')
-        //    {
-        //        // do this
-        //    }
-
-        //    if (grid != null && (inputRow + 1) <= gridSize && (inputColumn + 1) <= gridSize)
-        //    {
-        //        if (grid[inputRow + 1, inputColumn + 1] == ' ')
-        //        {
-        //            //do this
-        //        }
-        //    }
-
-
-        //    //return true;
-        //}
+        /// <summary>
+        /// Replace current grid values with blanks
+        /// </summary>
+        /// <param name="gridSize">Size of Grid assuming it is a square</param>
+        /// <param name="grid">Char grid</param>
+        public static void ClearGrid(int gridSize, char[,] grid)
+        {
+            for (int i = 0; i < gridSize; i++)
+            {
+                for (int j = 0; j < gridSize; j++)
+                {
+                    grid[i, j] = ' ';
+                }
+            }
+        }
     }
 }

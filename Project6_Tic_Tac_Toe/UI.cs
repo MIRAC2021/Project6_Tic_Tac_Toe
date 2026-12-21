@@ -28,8 +28,10 @@ namespace Project6_Tic_Tac_Toe
             }
         }
 
-        public static int GetUserIntInput(int userInput, int minAcceptableValue, int maxAcceptableValue)
+        public static int GetUserIntInput(int minAcceptableValue, int maxAcceptableValue)
         {
+            int userInput;
+
             while (true)
             {
                 while (!int.TryParse(Console.ReadLine(), out userInput))
@@ -37,7 +39,7 @@ namespace Project6_Tic_Tac_Toe
                     Console.Write("That wasn't a valid number. Try again: ");
                 }
 
-                if (IsBound(userInput, minAcceptableValue, maxAcceptableValue))
+                if (Logic.IsBound(userInput, minAcceptableValue, maxAcceptableValue))
                 {
                     break;
                 }
@@ -47,14 +49,7 @@ namespace Project6_Tic_Tac_Toe
             return userInput;
         }
 
-        public static bool IsBound(int userInput, int minValue, int maxValue)
-        {
-            if (userInput >= minValue && userInput <= maxValue)
-            {
-                return true;
-            }
-            else return false;
-        }
+
 
         /// <summary>
         /// Ask user to play again
@@ -62,26 +57,18 @@ namespace Project6_Tic_Tac_Toe
         /// <returns>'y' or 'n' chars</returns>
         public static char AskUserToPlayAgain()
         {
-            Console.WriteLine("Would you like to play again? y or n");
-            char userInput = Convert.ToChar(Console.Read());
-
-            return userInput;
-
-        }
-
-        /// <summary>
-        /// Replace current grid values with blanks
-        /// </summary>
-        /// <param name="gridSize">Size of Grid assuming it is a square</param>
-        /// <param name="grid">Char grid</param>
-        public static void ClearGrid(int gridSize, char[,] grid)
-        {
-            for (int i = 0; i < gridSize; i++)
+            while (true)
             {
-                for (int j = 0; j < gridSize; j++)
+                Console.WriteLine("Would you like to play again? y or n");
+                string? userInput = Console.ReadLine()?.Trim().ToLowerInvariant();
+
+                if (userInput == "y" || userInput == "n")
                 {
-                    grid[i, j] = ' ';
+                    return userInput[0];
+
                 }
+
+                Console.WriteLine("Invalid input. Please enter 'y' or 'n'.");
             }
         }
 

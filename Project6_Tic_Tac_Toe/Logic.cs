@@ -33,11 +33,99 @@ namespace Project6_Tic_Tac_Toe
             else return true;
         }
 
-        public static bool IsLine(int gridSize, char[,] grid)
+        public static bool IsLine(int gridSize, char[,] grid, char letter)
         {
-            if (checkHorizontal(gridSize, grid) == true || checkVertical(gridSize, grid) == true|| checkDiagonals(gridSize, grid) == true)
+            
+            if (CheckHorizontal(gridSize, grid, letter) == true || CheckVertical(gridSize, grid, letter) == true|| CheckDiagonals(gridSize, grid, letter) == true)
                 return true;
 
+            return false;
+        }
+
+        public static bool CheckHorizontal(int gridSize, char[,] grid, char letter)
+        {
+            for (int i = 0; i < gridSize; i++)
+            {
+                char firstLetter = grid[i, 0];
+                if (firstLetter != letter)
+                    continue;
+
+                bool rowWinCounter = true;
+                for (int j = 0; j < gridSize; j++)
+                {
+                    if (grid[i,j] != firstLetter)
+                    {
+                        rowWinCounter = false;
+                        break;
+                    }
+                }
+                if (rowWinCounter)
+                    return true;
+            }
+            return false;
+        }
+
+        public static bool CheckVertical(int gridSize, char[,] grid, char letter)
+        {
+            for (int j = 0; j < gridSize; j++)
+            {
+                char firstLetter = grid[0, j];
+                if (firstLetter != letter)
+                    continue;
+
+                bool columnWin = true;
+                for (int i = 0; i < gridSize; i++)
+                {
+                    if (grid[i, j] != firstLetter)
+                    {
+                        columnWin = false;
+                        break;
+                    }
+                }
+                if (columnWin)
+                    return true;
+            }
+            return false;
+        }
+
+        public static bool CheckDiagonals(int gridSize, char[,] grid, char letter)
+        {
+            char diagFirst = grid[0,0];
+
+            if (diagFirst == letter)
+            {
+                bool DiagonalWin = true;
+                for (int i = 0; i < gridSize; i++)
+                {
+                    if (grid[i, i] != diagFirst)
+                    {
+                        DiagonalWin = false;
+                        break;
+                    }
+                }
+                if (DiagonalWin)
+                {
+                    return true;
+                }
+            }
+
+            char diagSecond = grid[0, gridSize-1];
+            if (diagSecond == letter)
+            {
+                bool DiagonalWin = true;
+                for (int i = gridSize-1; i >= 0; i--)
+                {
+                    if (grid[gridSize - i -1, i] != diagSecond)
+                    {
+                        DiagonalWin = false;
+                        break;
+                    }
+                }
+                if (DiagonalWin)
+                {
+                    return true;
+                }
+            }
             return false;
         }
 
@@ -56,94 +144,8 @@ namespace Project6_Tic_Tac_Toe
 
                 grid[row, col] = '0';
             }
-            
+
             return grid;
-        }
-
-        public static bool checkHorizontal(int gridSize, char[,] grid)
-        {
-            for (int i = 0; i < gridSize; i++)
-            {
-                char firstLetter = grid[i, 0];
-                if (firstLetter != 'X' && firstLetter != '0')
-                    continue;
-
-                bool rowWinCounter = true;
-                for (int j = 0; j < gridSize; j++)
-                {
-                    if (grid[i,j] != firstLetter)
-                    {
-                        rowWinCounter = false;
-                        break;
-                    }
-                }
-                if (rowWinCounter)
-                    return true;
-            }
-            return false;
-        }
-
-        public static bool checkVertical(int gridSize, char[,] grid)
-        {
-            for (int j = 0; j < gridSize; j++)
-            {
-                char firstLetter = grid[0, j];
-                if (firstLetter != 'X' && firstLetter != '0')
-                    continue;
-
-                bool columnWin = true;
-                for (int i = 0; i < gridSize; i++)
-                {
-                    if (grid[i, j] != firstLetter)
-                    {
-                        columnWin = false;
-                        break;
-                    }
-                }
-                if (columnWin)
-                    return true;
-            }
-            return false;
-        }
-
-        public static bool checkDiagonals(int gridSize, char[,] grid)
-        {
-            char diagFirst = grid[0,0];
-            if (diagFirst == 'X' || diagFirst == '0')
-            {
-                bool DiagonalWin = true;
-                for (int i = 0; i < gridSize; i++)
-                {
-                    if (grid[i, i] != diagFirst)
-                    {
-                        DiagonalWin = false;
-                        break;
-                    }
-                }
-                if (DiagonalWin)
-                {
-                    return true;
-                }
-            }
-
-            char diagSecond = grid[0, gridSize-1];
-            if (diagSecond == 'X' || diagSecond == '0')
-            {
-                bool DiagonalWin = true;
-                for (int i = gridSize-1; i >= 0; i--)
-                {
-                    if (grid[gridSize - i -1, i] != diagSecond)
-                    {
-                        DiagonalWin = false;
-                        break;
-                    }
-                }
-                if (DiagonalWin)
-                {
-                    return true;
-                }
-            }
-            return false;
         }
 
         public static int[][] FindAllEmptySpaces(int gridSize, char[,] grid)

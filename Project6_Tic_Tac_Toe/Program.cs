@@ -11,7 +11,7 @@ namespace Project6_Tic_Tac_Toe
         const int GRIDSIZE = 3;
         const int MINUSERINPUT = 1;
         const char inputX = 'X';
-        //const char gameResponseO = 'O';
+        const char gameResponseO = '0';
         static void Main(string[] args)
         {
             Console.WriteLine("Welcome to Tic Tac Toe!");
@@ -56,7 +56,7 @@ namespace Project6_Tic_Tac_Toe
 
                     UI.DisplayGrid(Grid, GRIDSIZE);
 
-                    bool IsALine = Logic.IsLine(GRIDSIZE, Grid);
+                    bool IsALine = Logic.IsLine(GRIDSIZE, Grid, inputX);
 
                     if (IsALine)
                     {
@@ -69,6 +69,12 @@ namespace Project6_Tic_Tac_Toe
                     {
                         UI.PlayTicTacToe(GRIDSIZE, Grid);
                         UI.DisplayGrid(Grid, GRIDSIZE);
+                        IsALine = Logic.IsLine(GRIDSIZE, Grid, gameResponseO);
+                        if (IsALine)
+                        {
+                            Console.WriteLine("You lost! Try again!");
+                            break;
+                        }
                     }
                 }
 

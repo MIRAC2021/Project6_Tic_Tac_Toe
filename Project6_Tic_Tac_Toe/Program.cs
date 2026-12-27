@@ -76,6 +76,15 @@ namespace Project6_Tic_Tac_Toe
                             break;
                         }
                     }
+
+                    int[][] emptySpaces = Logic.FindAllEmptySpaces(GRIDSIZE, Grid);
+
+                    if (emptySpaces.Length == 0)
+                    {
+                        Console.WriteLine("Board is full — it's a draw!");
+
+                        break;
+                    }
                 }
 
 

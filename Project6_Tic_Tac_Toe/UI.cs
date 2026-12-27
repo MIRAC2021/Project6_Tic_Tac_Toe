@@ -27,6 +27,12 @@ namespace Project6_Tic_Tac_Toe
                 }
             }
         }
+        /// <summary>
+        /// Gets user input and verifies if it is withing the accepatable bounds
+        /// </summary>
+        /// <param name="minAcceptableValue"></param>
+        /// <param name="maxAcceptableValue"></param>
+        /// <returns></returns>
 
         public static int GetUserIntInput(int minAcceptableValue, int maxAcceptableValue)
         {
